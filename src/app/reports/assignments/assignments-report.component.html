@@ -1,0 +1,144 @@
+<app-layout>
+  <div class="py-6 px-4 md:px-8">
+    <!-- Title Section -->
+    <div class="mb-8">
+      <div class="flex items-center gap-2 text-sm text-gray-600 mb-2">
+        <span>Assignments Report</span>
+        <button class="text-gray-400 hover:text-gray-600">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </button>
+      </div>
+      <h1 class="text-2xl font-semibold text-gray-900 dark:text-white mb-1">
+        Assignments Report
+      </h1>
+      <p class="text-sm text-gray-600 dark:text-gray-400">Complete assignment list with status</p>
+      
+      <!-- Year and Term Filters -->
+      <div class="flex gap-4 mt-4">
+        <select 
+          class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 dark:bg-gray-700 bg-white hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-brand"
+          [value]="selectedYear()"
+          (change)="onYearChange($any($event.target).value)">
+          <option value="2025">2025</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+        </select>
+        
+        <select 
+          class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 dark:bg-gray-700 bg-white hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-brand"
+          [value]="selectedTerm()"
+          (change)="onTermChange($any($event.target).value)">
+          <option value="Term 1">Term 1</option>
+          <option value="Term 2">Term 2</option>
+          <option value="Term 3">Term 3</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Metrics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div *ngFor="let metric of metrics()" 
+        class="p-5 rounded-lg border-2 bg-white dark:bg-gray-800 flex items-start gap-4"
+        [style.border-color]="metric.color">
+        <div class="p-3 rounded-lg flex-shrink-0"
+          [style.background-color]="metric.color + '20'">
+          <svg *ngIf="metric.icon === 'bookmark'" class="w-6 h-6" [style.color]="metric.color" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M5 5a2 2 0 012-2h6a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+          </svg>
+          <svg *ngIf="metric.icon === 'chart'" class="w-6 h-6" [style.color]="metric.color" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"></path>
+            <polyline points="13 2 13 9 20 9"></polyline>
+          </svg>
+          <svg *ngIf="metric.icon === 'flag'" class="w-6 h-6" [style.color]="metric.color" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M5 5a2 2 0 012-2h6l2 3h5a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z"></path>
+          </svg>
+          <svg *ngIf="metric.icon === 'users'" class="w-6 h-6" [style.color]="metric.color" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <p class="text-3xl font-bold text-gray-900 dark:text-white">{{ metric.value }}</p>
+          <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">{{ metric.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search and Filter Controls -->
+    <div class="flex flex-col md:flex-row gap-3 mb-6">
+      <div class="flex-1 relative">
+        <input 
+          type="text"
+          placeholder="Search for student"
+          class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white dark:bg-gray-700 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand"
+          [value]="searchQuery()"
+          (input)="onSearchChange($any($event.target).value)">
+        <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </button>
+      </div>
+      <button class="p-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+        <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+        </svg>
+      </button>
+      <button (click)="exportReport()" class="px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+        </svg>
+        Export
+      </button>
+    </div>
+
+    <!-- Assignments Table -->
+    <div class="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
+      <table class="w-full bg-white dark:bg-gray-800">
+        <!-- Table Header -->
+        <thead class="bg-gray-50 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600">
+          <tr>
+            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-700 dark:text-gray-300">Assignment Title</th>
+            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 w-20">Type</th>
+            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-700 dark:text-gray-300 w-24">Due Date</th>
+            <th class="px-4 py-3 text-center text-xs font-semibold text-gray-700 dark:text-gray-300 w-20">Submitted</th>
+            <th class="px-4 py-3 text-center text-xs font-semibold text-gray-700 dark:text-gray-300 w-20">Pending</th>
+            <th class="px-4 py-3 text-center text-xs font-semibold text-gray-700 dark:text-gray-300 w-20">Graded</th>
+            <th class="px-4 py-3 text-center text-xs font-semibold text-gray-700 dark:text-gray-300 w-20">Avg Soon</th>
+          </tr>
+        </thead>
+        <!-- Table Body -->
+        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+          <tr *ngFor="let assignment of filteredAssignments()" 
+            class="hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+            <td class="px-4 py-4 text-sm font-medium text-gray-900 dark:text-white">{{ assignment.title }}</td>
+            <td class="px-4 py-4 text-sm">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold"
+                [ngClass]="assignment.type === 'Summative' ? 'bg-gray-900 dark:bg-gray-700 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300'">
+                {{ assignment.type }}
+              </span>
+            </td>
+            <td class="px-4 py-4 text-sm text-gray-600 dark:text-gray-400">{{ formatDate(assignment.dueDate) }}</td>
+            <td class="px-4 py-4 text-sm font-medium text-gray-900 dark:text-white text-center">{{ assignment.submitted }}</td>
+            <td class="px-4 py-4 text-sm text-center">
+              <span *ngIf="assignment.pending > 0" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 text-xs font-semibold">
+                {{ assignment.pending }}
+              </span>
+              <span *ngIf="assignment.pending === 0" class="text-sm text-gray-600 dark:text-gray-400">-</span>
+            </td>
+            <td class="px-4 py-4 text-sm font-medium text-gray-900 dark:text-white text-center">{{ assignment.graded }}</td>
+            <td class="px-4 py-4 text-sm font-medium text-center" 
+              [ngClass]="assignment.avgScore ? 'text-gray-900 dark:text-white' : 'text-gray-600 dark:text-gray-400'">
+              {{ assignment.avgScore || '-' }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- Empty State -->
+      <div *ngIf="filteredAssignments().length === 0" class="px-4 py-8 text-center bg-white dark:bg-gray-800">
+        <p class="text-sm text-gray-600 dark:text-gray-400">No assignments found.</p>
+      </div>
+    </div>
+  </div>
+</app-layout>

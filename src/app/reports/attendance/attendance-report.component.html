@@ -1,0 +1,229 @@
+<app-layout>
+  <div class="py-6 px-4 md:px-8">
+    <!-- Title Section -->
+    <div class="mb-8">
+      <div class="flex items-center gap-2 text-sm text-gray-600 mb-2">
+        <span>Attendance Report</span>
+        <button class="text-gray-400 hover:text-gray-600">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </button>
+      </div>
+      <h1 class="text-2xl font-semibold text-gray-900 dark:text-white mb-1">
+        Attendance Report
+      </h1>
+      <p class="text-sm text-gray-600 dark:text-gray-400">Complete assignment list with status</p>
+      
+      <!-- Year and Term Filters -->
+      <div class="flex gap-4 mt-4">
+        <select 
+          class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 dark:bg-gray-700 bg-white hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-brand"
+          [value]="selectedYear()"
+          (change)="onYearChange($any($event.target).value)">
+          <option value="2025">2025</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+        </select>
+        
+        <select 
+          class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 dark:bg-gray-700 bg-white hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-brand"
+          [value]="selectedTerm()"
+          (change)="onTermChange($any($event.target).value)">
+          <option value="Term 1">Term 1</option>
+          <option value="Term 2">Term 2</option>
+          <option value="Term 3">Term 3</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Metrics Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <div *ngFor="let metric of metrics()" 
+        class="p-5 rounded-lg border-2 bg-white dark:bg-gray-800 flex items-start gap-4"
+        [style.border-color]="metric.color">
+        <div class="p-3 rounded-lg flex-shrink-0"
+          [style.background-color]="metric.color + '20'">
+          <svg *ngIf="metric.icon === 'bookmark'" class="w-6 h-6" [style.color]="metric.color" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M5 5a2 2 0 012-2h6a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+          </svg>
+          <svg *ngIf="metric.icon === 'clock'" class="w-6 h-6" [style.color]="metric.color" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9H11V5.5h1.5V11z"></path>
+          </svg>
+          <svg *ngIf="metric.icon === 'flag'" class="w-6 h-6" [style.color]="metric.color" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M5 5a2 2 0 012-2h6l2 3h5a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z"></path>
+          </svg>
+          <svg *ngIf="metric.icon === 'pie'" class="w-6 h-6" [style.color]="metric.color" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9H13V7h2.5V11z"></path>
+          </svg>
+        </div>
+        <div class="flex-1">
+          <p class="text-3xl font-bold text-gray-900 dark:text-white">{{ metric.value }}</p>
+          <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">{{ metric.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Weekly Attendance Section -->
+    <div class="mb-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-lg font-semibold text-gray-900 dark:text-white">
+            Weekly Attendance Trends
+          </h2>
+          <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Daily summary - Current week</p>
+        </div>
+        <div class="flex gap-2">
+          <select 
+            class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 dark:bg-gray-700 bg-white hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-brand"
+            [value]="selectedYear()"
+            (change)="onYearChange($any($event.target).value)">
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+          </select>
+          <select 
+            class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 dark:bg-gray-700 bg-white hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-brand"
+            [value]="selectedTerm()"
+            (change)="onTermChange($any($event.target).value)">
+            <option value="Term 1">Term 1</option>
+            <option value="Term 2">Term 2</option>
+            <option value="Term 3">Term 3</option>
+          </select>
+          <select 
+            class="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 dark:bg-gray-700 bg-white hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-brand"
+            [value]="selectedWeek()"
+            (change)="onWeekChange($any($event.target).value)">
+            <option value="Week 1">Week 1</option>
+            <option value="Week 2">Week 2</option>
+            <option value="Week 3">Week 3</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Bar Chart -->
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-lg border border-gray-200 dark:border-gray-700">
+        <div class="flex items-end justify-center gap-6 h-64 mb-6">
+          <div *ngFor="let data of weeklyAttendanceData()" class="flex flex-col items-center gap-2">
+            <div class="flex gap-1 h-48 items-end">
+              <div class="w-4 rounded-t" 
+                [style.height.%]="getBarHeight(data.present)"
+                style="background-color: #10b981;"
+                [title]="'Present: ' + data.present"></div>
+              <div class="w-4 rounded-t"
+                [style.height.%]="getBarHeight(data.absent)"
+                style="background-color: #ef4444;"
+                [title]="'Absent: ' + data.absent"></div>
+              <div class="w-4 rounded-t"
+                [style.height.%]="getBarHeight(data.late)"
+                style="background-color: #f59e0b;"
+                [title]="'Late: ' + data.late"></div>
+            </div>
+            <span class="text-xs font-semibold text-gray-600 dark:text-gray-400">{{ data.day }}</span>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex justify-center gap-6 text-sm">
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded" style="background-color: #10b981;"></div>
+            <span class="text-gray-600 dark:text-gray-400">Present</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded" style="background-color: #ef4444;"></div>
+            <span class="text-gray-600 dark:text-gray-400">Absent</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="w-3 h-3 rounded" style="background-color: #f59e0b;"></div>
+            <span class="text-gray-600 dark:text-gray-400">Late</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Individual Attendance Section -->
+    <div class="mb-6">
+      <h2 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">
+        Individual Attendance
+      </h2>
+      <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">This week breakdown</p>
+    </div>
+
+    <!-- Search and Filter Controls -->
+    <div class="flex flex-col md:flex-row gap-3 mb-6">
+      <div class="flex-1 relative">
+        <input 
+          type="text"
+          placeholder="Search for student"
+          class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white dark:bg-gray-700 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand"
+          [value]="searchQuery()"
+          (input)="onSearchChange($any($event.target).value)">
+        <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </button>
+      </div>
+      <button class="p-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+        <svg class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+        </svg>
+      </button>
+      <button (click)="exportReport()" class="px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+        </svg>
+        Export
+      </button>
+    </div>
+
+    <!-- Attendance Table -->
+    <div class="overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
+      <table class="w-full bg-white dark:bg-gray-800">
+        <!-- Table Header -->
+        <thead class="bg-gray-50 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-600">
+          <tr>
+            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-700 dark:text-gray-300">Adm No</th>
+            <th class="px-4 py-3 text-left text-xs font-semibold text-gray-700 dark:text-gray-300">Student Name</th>
+            <th class="px-4 py-3 text-center text-xs font-semibold text-gray-700 dark:text-gray-300 w-20">
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded text-white text-xs font-bold" style="background-color: #10b981;">P</span>
+            </th>
+            <th class="px-4 py-3 text-center text-xs font-semibold text-gray-700 dark:text-gray-300 w-20">
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded text-white text-xs font-bold" style="background-color: #ef4444;">A</span>
+            </th>
+            <th class="px-4 py-3 text-center text-xs font-semibold text-gray-700 dark:text-gray-300 w-20">
+              <span class="inline-flex items-center justify-center w-5 h-5 rounded text-white text-xs font-bold" style="background-color: #f59e0b;">L</span>
+            </th>
+          </tr>
+        </thead>
+        <!-- Table Body -->
+        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+          <tr *ngFor="let student of filteredStudents()" 
+            class="hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+            <td class="px-4 py-4 text-sm font-medium text-gray-900 dark:text-white">{{ student.admNo }}</td>
+            <td class="px-4 py-4 text-sm text-gray-600 dark:text-gray-400">{{ student.name }}</td>
+            <td class="px-4 py-4 text-center">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded text-white text-xs font-semibold" style="background-color: #10b981;">
+                {{ student.present }}
+              </span>
+            </td>
+            <td class="px-4 py-4 text-center">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded text-white text-xs font-semibold" style="background-color: #ef4444;">
+                {{ student.absent }}
+              </span>
+            </td>
+            <td class="px-4 py-4 text-center">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded text-white text-xs font-semibold" style="background-color: #f59e0b;">
+                {{ student.late }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- Empty State -->
+      <div *ngIf="filteredStudents().length === 0" class="px-4 py-8 text-center bg-white dark:bg-gray-800">
+        <p class="text-sm text-gray-600 dark:text-gray-400">No students found.</p>
+      </div>
+    </div>
+  </div>
+</app-layout>

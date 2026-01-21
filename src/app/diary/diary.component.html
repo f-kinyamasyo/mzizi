@@ -1,0 +1,207 @@
+<app-layout [pageTitle]="'Diary'" [activeMenu]="activeMenu" [darkTheme]="darkTheme"
+  (menuChange)="activeMenu.set($event)" (darkThemeChange)="darkTheme.set($event)">
+
+  <div class="p-6">
+    <!-- Show Diary Content or Add Assignment Form -->
+    <div *ngIf="!showAddAssignment()">
+      <!-- Header with Title and Breadcrumbs -->
+    <div class="mb-6 pb-6 border-b border-gray-200 dark:border-gray-700">
+      <div class="flex items-center gap-2 mb-4">
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Diary</h1>
+        <button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+        </button>
+      </div>
+      <!-- Breadcrumbs -->
+      <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+        <span>Home</span>
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+        </svg>
+        <span class="text-[#36a8b7]">Diary</span>
+      </div>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="grid grid-cols-3 gap-5 mb-6">
+      <div>
+        <label class="block text-sm font-medium text-gray-900 dark:text-white mb-2">Year</label>
+        <select
+          [(ngModel)]="selectedYear"
+          class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#36a8b7]"
+        >
+          <option *ngFor="let year of years">{{ year }}</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-900 dark:text-white mb-2">Period</label>
+        <select
+          [(ngModel)]="selectedPeriod"
+          class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#36a8b7]"
+        >
+          <option *ngFor="let period of periods">{{ period }}</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-900 dark:text-white mb-2">Week</label>
+        <select
+          [(ngModel)]="selectedWeek"
+          class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#36a8b7]"
+        >
+          <option *ngFor="let week of weeks">{{ week }}</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="grid grid-cols-3 gap-5 mb-6">
+      <div *ngFor="let card of statisticsCards()" class="bg-white dark:bg-gray-800 border-l-6 border-[#36a8b7] rounded-lg p-4">
+        <div class="flex items-center justify-between">
+          <div class="flex-1">
+            <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ card.value }}</p>
+            <p class="text-lg text-gray-600 dark:text-gray-400 font-medium">{{ card.label }}</p>
+          </div>
+          <div class="w-16 h-16 rounded-lg bg-[#eef6f7] dark:bg-gray-700 flex items-center justify-center flex-shrink-0">
+            <svg *ngIf="card.icon === 'book-bookmark'" class="w-8 h-8 text-[#36a8b7]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z" />
+            </svg>
+            <svg *ngIf="card.icon === 'checks'" class="w-8 h-8 text-[#36a8b7]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M18 7l-1.41-1.41L7.5 16.67 5.41 14.59 4 16l3.5 3.5L18 7zm.41 5.59L19 12l2.5-2.5-1.41-1.41L19 9.17l-.59-.59-1.41 1.41z" />
+            </svg>
+            <svg *ngIf="card.icon === 'pen-nib'" class="w-8 h-8 text-[#36a8b7]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M22 2l-11 20-4-9-9-4 24-7z" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search and Action Bar -->
+    <div class="flex items-center gap-3 mb-6">
+      <!-- Search Input -->
+      <div class="flex-1 relative">
+        <input
+          type="text"
+          placeholder="Search in Assignments"
+          [(ngModel)]="searchQuery"
+          class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#36a8b7]"
+        />
+        <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Filter Button -->
+      <button
+        (click)="filterAssignments()"
+        class="p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-600"
+      >
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M3 6a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707v5.172a1 1 0 01-1.447.894l-2-1A1 1 0 0110 17.172v-5.172a1 1 0 00-.293-.707L3.293 8.707A1 1 0 013 8V6z" />
+        </svg>
+      </button>
+
+      <!-- More Options Button -->
+      <button class="p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-600">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 8c1.1 0 2-1.9 2-1s.9 2 2 2s2-.9 2-2-.9-2-2-2-2 .9-2 2-1.1 1-2 1zm0 2c-1.1 0-2 1.9-2 1s-.9 2-2 2-2-.9-2-2 .9-2 2-2 2 .9 2 2 1.1 1 2 1zm0 6c-1.1 0-2 1.9-2 1s-.9 2-2 2-2-.9-2-2 .9-2 2-2 2 .9 2 2 1.1 1 2 1z" />
+        </svg>
+      </button>
+
+      <!-- Create New Assignment Button -->
+      <button
+        (click)="createNewAssignment()"
+        class="px-6 py-3 bg-[#36a8b7] hover:bg-[#2d8fa5] text-white rounded-lg font-semibold flex items-center gap-2"
+      >
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+        </svg>
+        Create New Assignment
+      </button>
+    </div>
+
+    <!-- Diary Assignment Cards -->
+    <div class="space-y-5">
+      <div *ngFor="let assignment of diaryAssignments()" class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-3 shadow-sm hover:shadow-md transition-shadow">
+        <!-- Top Section -->
+        <div class="flex items-start justify-between mb-4">
+          <!-- Left Content -->
+          <div class="flex-1">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">{{ assignment.title }}</h3>
+            <p class="text-sm font-bold text-gray-600 dark:text-gray-400 mb-3">{{ assignment.description }}</p>
+            
+            <!-- Meta Information Row -->
+            <div class="flex items-center gap-3 text-sm">
+              <span class="text-gray-600 dark:text-gray-400">
+                <span class="font-medium">Due on</span>
+                <span class="font-bold text-gray-900 dark:text-white ml-1">{{ assignment.dueDate }}</span>
+              </span>
+              
+              <!-- Divider -->
+              <div class="w-px h-4 bg-gray-300 dark:bg-gray-600 opacity-50"></div>
+              
+              <!-- Status Badge -->
+              <span
+                class="px-2 py-1 rounded text-sm font-regular"
+                [style.backgroundColor]="getStatusBadgeBackground(assignment.status)"
+                [style.color]="getStatusBadgeColor(assignment.status)"
+              >
+                {{ assignment.status }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Actions -->
+          <div class="flex items-center gap-2 ml-4">
+            <button
+              (click)="openAssignment(assignment.id)"
+              class="px-4 py-2 border border-[#b6dde2] rounded-lg text-[#36a8b7] font-semibold hover:bg-gray-50 dark:hover:bg-gray-700"
+            >
+              Open
+            </button>
+            <button
+              (click)="moreOptions(assignment.id)"
+              class="p-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Section - Progress Bar -->
+        <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-gray-600 dark:text-gray-400 font-regular">Submissions</span>
+            <span class="text-sm text-gray-600 dark:text-gray-400 font-medium">{{ assignment.submissions }}/{{ assignment.totalSubmissions }}</span>
+          </div>
+          
+          <!-- Progress Bar with Segments -->
+          <div class="flex gap-1">
+            <div *ngFor="let filled of getProgressSegments(assignment.completionRate); let isLast = last; let isFirst = first"
+              [class.bg-[#36a8b7]]="filled"
+              [class.bg-gray-200]="!filled"
+              [class.rounded-l-full]="isFirst"
+              [class.rounded-r-full]="isLast"
+              class="flex-1 h-1 transition-all"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Add Assignment Form -->
+    <app-add-assignment 
+      *ngIf="showAddAssignment()"
+      (cancel)="onCancelAddAssignment()"
+      (save)="onSaveAssignment($event)"
+    ></app-add-assignment>
+  </div>
+
+</app-layout>

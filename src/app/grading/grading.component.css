@@ -1,0 +1,66 @@
+/* Badge Styling */
+.badge-success {
+  background-color: #ebffee;
+  color: #36a8b7;
+}
+
+.badge-info {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.badge-warning {
+  background-color: #fff9eb;
+  color: #866000;
+}
+
+.badge-error {
+  background-color: #fff6f5;
+  color: #ba1a1a;
+}
+
+/* Tab Active State Animation */
+.border-b-2 button {
+  position: relative;
+}
+
+.border-b-2 button.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #36a8b7;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .grid-cols-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-cols-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .flex-col {
+    flex-direction: column;
+  }
+}
+
+/* Dark mode support */
+:host ::ng-deep .dark {
+  color-scheme: dark;
+}

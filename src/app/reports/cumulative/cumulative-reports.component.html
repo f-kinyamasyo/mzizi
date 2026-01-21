@@ -1,0 +1,250 @@
+<app-layout (menuChange)="onMenuChange()">
+  <div class="w-full bg-[var(--surface-primary,#f5f5f5)] p-6">
+    <!-- Performance Overview Section -->
+    <div class="bg-white rounded-[10px] border border-[#e0e0e0] p-6 mb-6">
+      <div class="flex items-start justify-between pb-4 border-b border-[#dcdcdc] mb-6">
+        <div class="flex flex-col gap-1">
+          <div class="flex gap-2 items-center">
+            <h2 class="text-[14px] font-medium font-manrope text-[#181a1b]">2025 - Term 3 - Performance Overview</h2>
+            <svg class="w-4 h-4 text-[#616770]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z"/>
+            </svg>
+          </div>
+          <p class="text-[13px] font-normal font-figtree text-[#61676b]">Class Average vs Current vs Target (80% ME Level)</p>
+        </div>
+
+        <div class="flex gap-3 items-center">
+          <select [(ngModel)]="selectedYear" class="px-4 py-3 border border-[#e0e0e0] rounded-lg text-[16px] font-manrope bg-white">
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+          </select>
+          <select [(ngModel)]="selectedTerm" class="px-4 py-3 border border-[#e0e0e0] rounded-lg text-[16px] font-manrope bg-white">
+            <option value="Term 3">Term 3</option>
+            <option value="Term 2">Term 2</option>
+            <option value="Term 1">Term 1</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-4">
+        <div *ngFor="let metric of performanceMetrics()" class="bg-white border border-[#e0e0e0] rounded-[10px] p-5">
+          <p class="text-[13px] font-normal font-figtree text-[#61676b] mb-3">{{ metric.label }}</p>
+          <p class="text-[24px] font-semibold font-figtree text-[#181a1b] mb-4">{{ metric.value }}</p>
+
+          <!-- Progress Bar -->
+          <div class="flex items-center gap-2">
+            <div class="flex-1 h-1 bg-[#f2f2f3] rounded-full overflow-hidden">
+              <div 
+                [style.width.%]="metric.percentage"
+                [ngClass]="metric.color === 'warning' ? 'bg-[#e6b538]' : 'bg-[#36a8b7]'"
+                class="h-full rounded-full">
+              </div>
+            </div>
+          </div>
+          <p class="text-[12px] font-normal font-manrope text-[#61676b] mt-2">{{ metric.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Year-Over-Year Comparison Section -->
+    <div class="bg-white rounded-[10px] border border-[#e0e0e0] p-6 mb-6">
+      <div class="flex items-start justify-between pb-4 border-b border-[#dcdcdc] mb-6">
+        <div class="flex flex-col gap-1">
+          <div class="flex gap-2 items-center">
+            <h2 class="text-[14px] font-medium font-manrope text-[#181a1b]">Year-Over-Year Comparison</h2>
+            <svg class="w-4 h-4 text-[#616770]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z"/>
+            </svg>
+          </div>
+          <p class="text-[13px] font-normal font-figtree text-[#61676b]">English - Opener 2024 vs End Term 2025</p>
+        </div>
+
+        <div class="flex gap-2 items-center">
+          <span class="text-[14px] font-medium font-manrope">Compare By:</span>
+          <select [(ngModel)]="selectedCompareBy" class="px-3 py-2 border border-[#e0e0e0] rounded-lg text-[14px]">
+            <option value="Year">Year</option>
+            <option value="Term">Term</option>
+          </select>
+          <select [(ngModel)]="compareYear1" class="px-3 py-2 border border-[#e0e0e0] rounded-lg text-[14px]">
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+          </select>
+          <span class="text-[14px] font-medium">VS</span>
+          <select [(ngModel)]="compareYear2" class="px-3 py-2 border border-[#e0e0e0] rounded-lg text-[14px]">
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Line Chart Placeholder -->
+      <div class="h-[400px] flex items-end justify-center gap-8 p-8 bg-[#f9f9f9] rounded-lg">
+        <div class="text-center">
+          <div class="w-12 h-32 bg-[#36a8b7] rounded-lg mb-2"></div>
+          <p class="text-[12px] font-figtree">P1 Opener</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-40 bg-[#36a8b7] rounded-lg mb-2"></div>
+          <p class="text-[12px] font-figtree">P1 Mid Term</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-44 bg-[#36a8b7] rounded-lg mb-2"></div>
+          <p class="text-[12px] font-figtree">P1 End Term</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-36 bg-[#36a8b7] rounded-lg mb-2"></div>
+          <p class="text-[12px] font-figtree">P2 Opener</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-40 bg-[#36a8b7] rounded-lg mb-2"></div>
+          <p class="text-[12px] font-figtree">P2 Mid Term</p>
+        </div>
+        <div class="text-center">
+          <div class="w-12 h-48 bg-[#36a8b7] rounded-lg mb-2"></div>
+          <p class="text-[12px] font-figtree">P2 End Term</p>
+        </div>
+      </div>
+
+      <div class="flex gap-6 mt-6 justify-center">
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-[#36a8b7]"></div>
+          <span class="text-[13px] font-figtree text-[#4d5154]">2025 Average</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-[#e6b538]"></div>
+          <span class="text-[13px] font-figtree text-[#4d5154]">2025 Average</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subject Performance Section -->
+    <div class="bg-white rounded-[10px] border border-[#e0e0e0] p-6 mb-6">
+      <div class="flex items-start justify-between pb-4 border-b border-[#dcdcdc] mb-6">
+        <div class="flex flex-col gap-1">
+          <div class="flex gap-2 items-center">
+            <h2 class="text-[14px] font-medium font-manrope text-[#181a1b]">2025 - Term 3 - Subject Performance</h2>
+            <svg class="w-4 h-4 text-[#616770]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z"/>
+            </svg>
+          </div>
+          <p class="text-[13px] font-normal font-figtree text-[#61676b]">Class Average vs Current vs Target (80% ME Level)</p>
+        </div>
+
+        <select [(ngModel)]="selectedExamType" class="px-4 py-3 border border-[#e0e0e0] rounded-lg text-[16px] font-manrope bg-white">
+          <option value="End of Term Exam">End of Term Exam</option>
+          <option value="Mid Term">Mid Term</option>
+          <option value="Opener">Opener</option>
+        </select>
+      </div>
+
+      <!-- Bar Chart -->
+      <div class="flex items-end justify-center gap-16 h-80 p-8 bg-[#f9f9f9] rounded-lg">
+        <div class="text-center">
+          <div class="w-20 h-56 bg-[#36a8b7] rounded-lg mb-2 relative group">
+            <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 bg-gray-800 text-white px-2 py-1 rounded text-[12px] opacity-0 group-hover:opacity-100 transition whitespace-nowrap">
+              75: Meets Expectation
+            </div>
+          </div>
+          <p class="text-[14px] font-figtree">Class Average</p>
+        </div>
+        <div class="text-center">
+          <div class="w-20 h-64 bg-[#e6b538] rounded-lg mb-2"></div>
+          <p class="text-[14px] font-figtree">Targeted</p>
+        </div>
+      </div>
+
+      <div class="flex gap-6 mt-6 justify-center">
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-[#36a8b7]"></div>
+          <span class="text-[13px] font-figtree text-[#4d5154]">Class Average Score</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-[#e6b538]"></div>
+          <span class="text-[13px] font-figtree text-[#4d5154]">Class Targeted Score</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subject Performance Analysis Section -->
+    <div class="bg-white rounded-[10px] border border-[#e0e0e0] p-6">
+      <div class="flex items-start justify-between pb-4 border-b border-[#dcdcdc] mb-6">
+        <div class="flex flex-col gap-1">
+          <div class="flex gap-2 items-center">
+            <h2 class="text-[14px] font-medium font-manrope text-[#181a1b]">Subject Performance Analysis</h2>
+            <svg class="w-4 h-4 text-[#616770]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6z"/>
+            </svg>
+          </div>
+          <p class="text-[13px] font-normal font-figtree text-[#61676b]">Current assessment performance across all strands</p>
+        </div>
+
+        <select [(ngModel)]="selectedExamType" class="px-4 py-3 border border-[#e0e0e0] rounded-lg text-[16px] font-manrope bg-white">
+          <option value="End of Term Exam">End of Term Exam</option>
+          <option value="Mid Term">Mid Term</option>
+          <option value="Opener">Opener</option>
+        </select>
+      </div>
+
+      <div *ngIf="subjectAnalysis() as analysis">
+        <!-- Subject Header -->
+        <div class="bg-[#f5f5f5] rounded-lg p-4 mb-6">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-[16px] font-medium font-figtree">{{ analysis.subject }}</h3>
+            <div class="flex items-center gap-2">
+              <span class="text-[24px] font-bold text-[#181a1b]">{{ analysis.assessment }}</span>
+              <span [ngClass]="getAssessmentBadgeClass(analysis.type)" class="px-2 py-1 rounded text-[12px] font-medium">
+                {{ analysis.type === 'ae' ? 'AE' : (analysis.type === 'me' ? 'ME' : 'EE') }}
+              </span>
+            </div>
+          </div>
+          <p class="text-[13px] font-normal font-figtree text-[#61676b]">{{ analysis.description }}</p>
+        </div>
+
+        <!-- Top 5 Strengths and Lowest 5 Strands -->
+        <div class="grid grid-cols-2 gap-6">
+          <!-- Top 5 Strengths -->
+          <div>
+            <h4 class="flex items-center gap-2 text-[14px] font-medium font-figtree mb-4">
+              <svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+              </svg>
+              Top 5 Strand Strengths
+            </h4>
+            <div class="space-y-3">
+              <div *ngFor="let strand of analysis.topStrands" class="flex items-center justify-between p-3 border border-[#e0e0e0] rounded-lg">
+                <div class="flex items-center gap-3">
+                  <div class="w-6 h-6 rounded-full bg-[#2d874e] text-white flex items-center justify-center text-[12px] font-bold">
+                    {{ strand.rank }}
+                  </div>
+                  <span class="text-[14px] font-figtree">{{ strand.name }}</span>
+                </div>
+                <span class="text-[14px] font-bold text-[#2d874e]">{{ strand.percentage }}%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lowest 5 Strands -->
+          <div>
+            <h4 class="flex items-center gap-2 text-[14px] font-medium font-figtree mb-4">
+              <svg class="w-4 h-4 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+              </svg>
+              Lowest 5 Strands (Areas for Support)
+            </h4>
+            <div class="space-y-3">
+              <div *ngFor="let strand of analysis.lowestStrands" class="flex items-center justify-between p-3 border border-[#e0e0e0] rounded-lg">
+                <div class="flex items-center gap-3">
+                  <div class="w-6 h-6 rounded-full bg-[#de3730] text-white flex items-center justify-center text-[12px] font-bold">
+                    {{ strand.rank }}
+                  </div>
+                  <span class="text-[14px] font-figtree">{{ strand.name }}</span>
+                </div>
+                <span class="text-[14px] font-bold text-[#de3730]">{{ strand.percentage }}%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-layout>

@@ -1,0 +1,35 @@
+:host {
+  display: block;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+thead {
+  background-color: var(--bg-secondary);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border-color);
+}
+
+tbody tr:hover {
+  background-color: var(--bg-hover);
+}
+
+@media (prefers-color-scheme: dark) {
+  :host {
+    --bg-secondary: #1f2937;
+    --border-color: #374151;
+    --bg-hover: #374151;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :host {
+    --bg-secondary: #f9fafb;
+    --border-color: #e5e7eb;
+    --bg-hover: #f3f4f6;
+  }
+}

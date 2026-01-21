@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+
+.gradient-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.gradient-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :host {
+    --bg-section-top: rgba(16, 185, 129, 0.1);
+    --bg-section-improved: rgba(59, 130, 246, 0.1);
+    --bg-section-bottom: rgba(239, 68, 68, 0.1);
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :host {
+    --bg-section-top: rgba(16, 185, 129, 0.05);
+    --bg-section-improved: rgba(59, 130, 246, 0.05);
+    --bg-section-bottom: rgba(239, 68, 68, 0.05);
+  }
+}

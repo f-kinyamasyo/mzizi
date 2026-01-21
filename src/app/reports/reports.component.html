@@ -1,0 +1,63 @@
+<app-layout [darkTheme]="darkTheme" (menuChange)="onMenuChange($event)">
+  <div class="w-full bg-gradient-to-br from-[#f5f9fa] to-[#eef6f7] dark:from-[#1a1d1e] dark:to-[#161819] min-h-screen px-8 py-6">
+    <!-- Header Section -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-[#181a1b] dark:text-white mb-2">Reports</h1>
+      <p class="text-[#61676b] dark:text-[#a0a6ab]">View and analyze student performance reports</p>
+    </div>
+
+    <!-- Reports Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div *ngFor="let card of reportCards()"
+           (click)="openReport(card.id)"
+           class="bg-white dark:bg-[#282c2d] rounded-lg p-6 shadow-sm hover:shadow-lg transition-all cursor-pointer border border-[#d1d9de] dark:border-[#3d4043] hover:border-[#36a8b7]">
+        
+        <!-- Card Header -->
+        <div class="flex items-start justify-between mb-6">
+          <div class="flex-1">
+            <h3 class="text-lg font-bold text-[#181a1b] dark:text-white mb-1">{{ card.title }}</h3>
+            <p class="text-sm text-[#61676b] dark:text-[#a0a6ab]">{{ card.description }}</p>
+          </div>
+          <!-- Icon Badge -->
+          <div [style.background-color]="card.bgColor" class="rounded-lg p-4 ml-4 flex-shrink-0 w-20 h-20 flex items-center justify-center">
+            <!-- Icon SVG based on type -->
+            <svg *ngIf="card.iconType === 1" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: #0068a4">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+            <svg *ngIf="card.iconType === 2" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: #6d3fc0">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            <svg *ngIf="card.iconType === 3" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: #e7187f">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3zm0 0c3.315 0 6-1.343 6-3s-2.685-3-6-3-6 1.343-6 3 2.685 3 6 3zm0 0h-.5m9.5 0c1.657 0 3 1.343 3 3v.5M3 12c0-1.657-1.343-3-3-3"/>
+            </svg>
+            <svg *ngIf="card.iconType === 4" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: #de3730">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4v2m0-14a9 9 0 110 18 9 9 0 010-18z"/>
+            </svg>
+            <svg *ngIf="card.iconType === 5" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: #2d874e">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <svg *ngIf="card.iconType === 6" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="color: #fd7402">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="border-t border-[#d1d9de] dark:border-[#3d4043] my-4"></div>
+
+        <!-- Card Footer with Stats -->
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-3xl font-bold text-[#181a1b] dark:text-white">{{ card.value }}</p>
+            <p class="text-sm text-[#61676b] dark:text-[#a0a6ab] mt-1">{{ card.label }}</p>
+          </div>
+          <div class="flex-shrink-0">
+            <svg class="w-6 h-6 text-[#36a8b7] hover:text-[#2a8a95] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-layout>

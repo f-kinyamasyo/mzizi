@@ -1,0 +1,180 @@
+<!-- Form Content -->
+<div class="space-y-6">
+      
+      <!-- Workplan Details Section -->
+      <div class="border border-gray-200 dark:border-gray-700 rounded-lg">
+        <!-- Section Header -->
+        <button
+          (click)="toggleWorkplanDetails()"
+          class="w-full flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
+        >
+          <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Workplan Details</h2>
+          <svg
+            class="w-5 h-5 text-[#36a8b7] transition-transform"
+            [class.rotate-180]="!workplanDetailsExpanded()"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </button>
+
+        <!-- Section Content -->
+        <div *ngIf="workplanDetailsExpanded()" class="p-6 space-y-6">
+          <!-- Row 1: Year, Period, Week -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Year -->
+            <div>
+              <label class="block text-sm font-medium text-gray-900 dark:text-white mb-2">Year</label>
+              <select
+                [(ngModel)]="form().year"
+                class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#36a8b7]"
+              >
+                <option *ngFor="let year of years">{{ year }}</option>
+              </select>
+            </div>
+
+            <!-- Period -->
+            <div>
+              <label class="block text-sm font-medium text-gray-900 dark:text-white mb-2">Period</label>
+              <select
+                [(ngModel)]="form().period"
+                class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#36a8b7]"
+              >
+                <option *ngFor="let period of periods">{{ period }}</option>
+              </select>
+            </div>
+
+            <!-- Week (Optional) -->
+            <div>
+              <label class="block text-sm font-medium text-gray-900 dark:text-white mb-2">Week <span class="text-gray-500 text-xs">(Optional)</span></label>
+              <select
+                [(ngModel)]="form().week"
+                class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#36a8b7]"
+              >
+                <option value="">Select</option>
+                <option *ngFor="let week of weeks">{{ week }}</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Row 2: Strand, Sub Strand -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Strand -->
+            <div>
+              <label class="block text-sm font-medium text-gray-900 dark:text-white mb-2">Strand</label>
+              <select
+                [(ngModel)]="form().strand"
+                class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#36a8b7]"
+              >
+                <option *ngFor="let strand of strands">{{ strand }}</option>
+              </select>
+            </div>
+
+            <!-- Sub Strand -->
+            <div>
+              <label class="block text-sm font-medium text-gray-900 dark:text-white mb-2">Sub Strand</label>
+              <select
+                [(ngModel)]="form().subStrand"
+                class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#36a8b7]"
+              >
+                <option *ngFor="let subStrand of subStrands">{{ subStrand }}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Learning Outcomes Section -->
+      <div class="border border-gray-200 dark:border-gray-700 rounded-lg">
+        <!-- Section Header -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+          <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Learning Outcomes overview</h2>
+          <div class="flex items-center gap-3">
+            <button
+              (click)="deleteAllLearningOutcomes()"
+              [disabled]="!canDeleteAll()"
+              [class.opacity-50]="!canDeleteAll()"
+              class="flex items-center gap-2 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 disabled:cursor-not-allowed"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              Delete All
+            </button>
+            <button
+              (click)="addLearningOutcome()"
+              class="flex items-center gap-2 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+              </svg>
+              Add Learning Outcome
+            </button>
+          </div>
+        </div>
+
+        <!-- Empty State or Learning Outcomes List -->
+        <div *ngIf="form().learningOutcomes.length === 0" class="px-6 py-12 flex flex-col items-center justify-center">
+          <svg class="w-24 h-24 text-gray-300 dark:text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <h3 class="text-2xl font-bold text-gray-700 dark:text-gray-300 mb-2">No learning outcomes yet!</h3>
+          <p class="text-center text-gray-600 dark:text-gray-400 max-w-sm">
+            Fill in the workplan details above then click the 'Add Learning Outcome' button to get started.
+          </p>
+        </div>
+
+        <!-- Learning Outcomes Items -->
+        <div *ngIf="form().learningOutcomes.length > 0" class="p-6 space-y-4">
+          <div *ngFor="let outcome of form().learningOutcomes" class="flex items-start gap-3">
+            <div class="flex-1">
+              <textarea
+                [value]="outcome.description"
+                (input)="updateLearningOutcome(outcome.id, $any($event.target).value)"
+                placeholder="Enter learning outcome description"
+                class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#36a8b7] resize-none"
+                rows="3"
+              ></textarea>
+            </div>
+            <button
+              (click)="removeLearningOutcome(outcome.id)"
+              class="mt-2 p-2 text-gray-400 hover:text-red-600 dark:hover:text-red-400"
+            >
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="flex items-center justify-between pt-6 border-t border-gray-200 dark:border-gray-700 mt-6">
+      <button
+        (click)="onCancel()"
+        class="px-6 py-3 bg-gray-900 dark:bg-gray-700 text-white rounded-lg font-semibold hover:bg-gray-800 dark:hover:bg-gray-600"
+      >
+        Cancel
+      </button>
+      <div class="flex items-center gap-3">
+        <button
+          (click)="onSaveDraft()"
+          [disabled]="isSubmitDisabled()"
+          [class.opacity-50]="isSubmitDisabled()"
+          class="px-6 py-3 border border-gray-300 dark:border-gray-600 rounded-lg font-semibold text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 disabled:cursor-not-allowed"
+        >
+          Save as Draft
+        </button>
+        <button
+          (click)="onSubmit()"
+          [disabled]="isSubmitDisabled()"
+          [class.opacity-50]="isSubmitDisabled()"
+          class="px-8 py-3 bg-gray-200 dark:bg-gray-700 rounded-lg font-semibold text-gray-900 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-600 disabled:cursor-not-allowed"
+        >
+          Submit for Approval
+        </button>
+      </div>
+    </div>

@@ -1,0 +1,44 @@
+/* Form inputs styling */
+select,
+textarea {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  transition: all 0.3s ease;
+}
+
+select:focus,
+textarea:focus {
+  border-color: #36a8b7;
+  box-shadow: 0 0 0 3px rgba(54, 168, 183, 0.1);
+}
+
+/* Accordion animation */
+.rotate-180 {
+  transform: rotate(180deg);
+}
+
+/* Button hover states */
+button:not(:disabled):hover {
+  transition: all 0.2s ease;
+}
+
+/* Empty state styling */
+.empty-state-icon {
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+/* Learning outcome items animation */
+:host ::ng-deep .learning-outcome-item {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

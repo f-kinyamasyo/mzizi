@@ -1,0 +1,194 @@
+<app-layout [pageTitle]="subjectName()" [activeMenu]="activeMenu" [darkTheme]="darkTheme"
+  (menuChange)="activeMenu.set($event)" (darkThemeChange)="darkTheme.set($event)">
+  
+  <div class="p-6">
+    <!-- Show Add Assignment Form or Dashboard -->
+    <div *ngIf="!showAddAssignment()">
+      <!-- Stats Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <!-- Scheme Coverage Card -->
+      <div class="bg-white dark:bg-gray-800 rounded-lg border-2 p-6 flex items-center justify-between" style="border-color: #37a9b7;">
+        <div>
+          <p class="text-3xl font-bold text-gray-900 dark:text-white">{{ schemeCoverage() }}</p>
+          <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Scheme Coverage</p>
+        </div>
+        <div class="w-12 h-12 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+          <svg class="w-6 h-6 text-brand" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M5 5a2 2 0 012-2h6a2 2 0 012 2v16l-7-3.5L5 21V5z"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Attendance Card -->
+      <div class="bg-white dark:bg-gray-800 rounded-lg border-2 p-6 flex items-center justify-between" style="border-color: #37a9b7;">
+        <div>
+          <p class="text-3xl font-bold text-gray-900 dark:text-white">{{ todayAttendance() }}</p>
+          <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Today's Attendance</p>
+        </div>
+        <div class="w-12 h-12 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center">
+          <svg class="w-6 h-6 text-brand" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Pending Grading Card -->
+      <div class="bg-white dark:bg-gray-800 rounded-lg border-2 p-6 flex items-center justify-between" style="border-color: #37a9b7;">
+        <div>
+          <p class="text-3xl font-bold text-gray-900 dark:text-white">{{ pendingGrading() }} Assignments</p>
+          <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">Pending Grading</p>
+        </div>
+        <div class="w-12 h-12 rounded-lg bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
+          <svg class="w-6 h-6 text-green-600 dark:text-green-400" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Left Column: Scheme & Class Leader Board -->
+      <div class="lg:col-span-1 space-y-6">
+        <!-- Scheme of Work Coverage -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold text-gray-900 dark:text-white">Scheme of Work Coverage</h3>
+          </div>
+          <div *ngIf="hasRedSchedule()" class="flex items-center gap-2 mb-4">
+            <svg class="w-4 h-4 text-red-500" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"></path>
+            </svg>
+            <span class="text-xs font-medium text-red-600 dark:text-red-400">Behind Schedule</span>
+          </div>
+          <div class="mb-4">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-medium text-gray-700 dark:text-gray-300">1 of 8 topics completed</span>
+            </div>
+            <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+              <div class="h-full bg-brand transition-all" style="width: 12.5%;"></div>
+            </div>
+          </div>
+          <button class="text-brand font-medium text-sm hover:text-brand/80 transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+            </svg>
+            Go to Workplan
+          </button>
+        </div>
+
+        <!-- Class Leader Board -->
+        <div class="bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="font-semibold text-gray-900 dark:text-white">Class Leader board</h3>
+            <button class="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
+              <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            <div *ngFor="let student of studentRankings()" class="flex items-center gap-3">
+              <!-- Rank -->
+              <span class="text-xs font-bold text-gray-500 dark:text-gray-400 w-5">{{ student.rank }}</span>
+
+              <!-- Avatar -->
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand to-teal-600 flex items-center justify-center flex-shrink-0">
+                <span class="text-white text-xs font-bold">{{ student.name.charAt(0) }}</span>
+              </div>
+
+              <!-- Name and Badge -->
+              <div class="flex-1 min-w-0">
+                <p class="font-medium text-gray-900 dark:text-white text-sm">{{ student.name }}</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400">📌 {{ student.badge }}</p>
+              </div>
+
+              <!-- Points -->
+              <span class="font-semibold text-gray-900 dark:text-white text-sm whitespace-nowrap">{{ student.points | number }} Points</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Assignments -->
+      <div class="lg:col-span-2 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 p-6 flex flex-col">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-6">
+          <h3 class="font-semibold text-gray-900 dark:text-white">Upcoming Assignments</h3>
+          <button
+            (click)="addAssignment()"
+            class="px-4 py-2 text-white font-medium text-sm rounded-lg transition flex items-center gap-2 add-assignment-btn"
+            style="background-color: #37a9b7;"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            Add Assignment
+          </button>
+        </div>
+
+        <!-- Assignments List -->
+        <div class="flex-1 overflow-y-auto space-y-4">
+          <div
+            *ngFor="let assignment of assignments()"
+            (click)="openAssignment(assignment)"
+            class="border border-gray-200 dark:border-gray-700 rounded-lg p-4 hover:shadow-md dark:hover:shadow-gray-950 transition-shadow cursor-pointer"
+          >
+            <div class="flex items-start justify-between mb-2">
+              <h4 class="font-semibold text-gray-900 dark:text-white text-sm">{{ assignment.title }}</h4>
+              <button class="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors">
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                </svg>
+              </button>
+            </div>
+
+            <p class="text-xs text-gray-600 dark:text-gray-400 mb-3">{{ assignment.description }}</p>
+
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs text-gray-500 dark:text-gray-400">Due on {{ assignment.dueDate }}</span>
+              <button
+                (click)="openAssignment(assignment)"
+                class="text-brand font-semibold text-xs hover:text-brand/80 transition"
+              >
+                Open
+              </button>
+            </div>
+
+            <!-- Status Badge -->
+            <div class="mb-3">
+              <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium"
+                [ngClass]="getStatusBadgeClass(assignment.status)">
+                {{ getStatusLabel(assignment.status) }}
+              </span>
+            </div>
+
+            <!-- Progress Bar with Submissions -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-gray-600 dark:text-gray-400">Submissions</span>
+                <span class="text-xs font-semibold text-gray-900 dark:text-white">{{ assignment.submissions }}/{{ assignment.totalSubmissions }}</span>
+              </div>
+              <div class="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                <div
+                  class="h-full bg-brand transition-all"
+                  [style.width.%]="(assignment.submissions / assignment.totalSubmissions) * 100"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+    </div>
+
+    <!-- Add Assignment Form -->
+    <app-add-assignment 
+      *ngIf="showAddAssignment()"
+      (cancel)="onCancelAddAssignment()"
+      (save)="onSaveAssignment($event)"
+    ></app-add-assignment>
+   
+</app-layout>

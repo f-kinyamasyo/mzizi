@@ -1,0 +1,124 @@
+.attendance-container {
+  background: #f9fafb;
+}
+
+.stat-card {
+  border-left-width: 6px;
+  border-left-color: #36a8b7;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.attendance-card {
+  transition: all 0.2s ease;
+}
+
+.attendance-card:hover {
+  border-color: #36a8b7;
+  box-shadow: 0 4px 16px rgba(54, 168, 183, 0.1);
+}
+
+.badge-present {
+  background-color: #ebffee;
+  color: #36a8b7;
+}
+
+.badge-late {
+  background-color: #fff3e0;
+  color: #e6b538;
+}
+
+.badge-absent {
+  background-color: #ffebee;
+  color: #ba1a1a;
+}
+
+/* Dark mode adjustments */
+:global(.dark) .attendance-container {
+  background: #111827;
+}
+
+:global(.dark) .stat-card {
+  background-color: #1f2937;
+  border-left-color: #36a8b7;
+}
+
+:global(.dark) .attendance-card {
+  background-color: #1f2937;
+  border-color: #374151;
+}
+
+:global(.dark) .attendance-card:hover {
+  border-color: #36a8b7;
+  box-shadow: 0 4px 16px rgba(54, 168, 183, 0.15);
+}
+
+/* Calendar styling */
+.calendar-grid > div:nth-child(n+8) {
+  transition: background-color 0.2s;
+  border-radius: 6px;
+}
+
+/* Search input styling */
+input::placeholder {
+  color: #9ca3af;
+}
+
+:global(.dark) input::placeholder {
+  color: #6b7280;
+}
+
+/* Button transitions */
+button {
+  transition: all 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Toast animation */
+.toast-notification {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Chart bar animation */
+.bar {
+  transition: height 0.3s ease;
+}
+
+.bar:hover {
+  opacity: 0.8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .attendance-controls {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .attendance-controls button,
+  .attendance-controls span {
+    width: 100%;
+  }
+
+  .right-sidebar {
+    display: none;
+  }
+}

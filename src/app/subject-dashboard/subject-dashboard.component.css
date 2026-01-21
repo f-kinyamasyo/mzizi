@@ -1,0 +1,8 @@
+/* Tailwind CSS handles all styling via utility classes in the template */
+
+.add-assignment-btn:hover {
+  background-color: #2a8a99 !important;
+}
+
+
+

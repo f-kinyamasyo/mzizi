@@ -1,0 +1,244 @@
+<app-layout [darkTheme]="darkTheme" (menuChange)="onMenuChange($event)">
+  <div class="w-full bg-gradient-to-br from-[#f5f9fa] to-[#eef6f7] dark:from-[#1a1d1e] dark:to-[#161819] min-h-screen px-8 py-6">
+    <!-- Header Section -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-[#181a1b] dark:text-white mb-2">Grading</h1>
+      <p class="text-[#61676b] dark:text-[#a0a6ab]">Manage student grades and assessments</p>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+      <div *ngFor="let card of statisticsCards()" 
+           class="bg-white dark:bg-[#282c2d] rounded-lg p-6 shadow-sm border-l-4 border-[#36a8b7] hover:shadow-md transition-shadow">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-[#61676b] dark:text-[#a0a6ab] text-sm font-medium mb-2">{{ card.label }}</p>
+            <p class="text-3xl font-bold text-[#181a1b] dark:text-white">{{ card.value }}</p>
+          </div>
+          <div class="w-12 h-12 rounded-full bg-[#eef6f7] dark:bg-[#36a8b7] dark:bg-opacity-20 flex items-center justify-center">
+            <svg class="w-6 h-6 text-[#36a8b7]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path *ngIf="card.icon === 'check-square'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              <path *ngIf="card.icon === 'pen-nib'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+              <path *ngIf="card.icon === 'chart-donut'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab Selection -->
+    <div class="mb-8">
+      <div class="flex gap-8 border-b-2 border-[#d1d9de] dark:border-[#3d4043]">
+        <button 
+          (click)="selectedTab.set('formative')"
+          [class.active]="selectedTab() === 'formative'"
+          class="pb-4 font-semibold transition-all"
+          [ngClass]="selectedTab() === 'formative' 
+            ? 'text-[#36a8b7] border-b-2 border-[#36a8b7] -mb-[2px]' 
+            : 'text-[#61676b] dark:text-[#a0a6ab] hover:text-[#36a8b7]'">
+          Formative (CBC) Grading
+        </button>
+        <button 
+          (click)="selectedTab.set('summative')"
+          [class.active]="selectedTab() === 'summative'"
+          class="pb-4 font-semibold transition-all"
+          [ngClass]="selectedTab() === 'summative' 
+            ? 'text-[#36a8b7] border-b-2 border-[#36a8b7] -mb-[2px]' 
+            : 'text-[#61676b] dark:text-[#a0a6ab] hover:text-[#36a8b7]'">
+          Summative Grading
+        </button>
+      </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+      <!-- Year Filter -->
+      <div>
+        <label class="block text-sm font-medium text-[#181a1b] dark:text-white mb-2">Year</label>
+        <select 
+          [(ngModel)]="selectedYear"
+          class="w-full px-4 py-2 border border-[#d1d9de] dark:border-[#3d4043] rounded-lg bg-white dark:bg-[#282c2d] text-[#181a1b] dark:text-white focus:outline-none focus:border-[#36a8b7]">
+          <option value="2025">2025</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+        </select>
+      </div>
+
+      <!-- Period Filter -->
+      <div>
+        <label class="block text-sm font-medium text-[#181a1b] dark:text-white mb-2">Period</label>
+        <select 
+          [(ngModel)]="selectedPeriod"
+          class="w-full px-4 py-2 border border-[#d1d9de] dark:border-[#3d4043] rounded-lg bg-white dark:bg-[#282c2d] text-[#181a1b] dark:text-white focus:outline-none focus:border-[#36a8b7]">
+          <option value="Term 1">Term 1</option>
+          <option value="Term 2">Term 2</option>
+          <option value="Term 3">Term 3</option>
+        </select>
+      </div>
+
+      <!-- Exam/Assessment Filter -->
+      <div>
+        <label class="block text-sm font-medium text-[#181a1b] dark:text-white mb-2">Exam/Assessment</label>
+        <select 
+          [(ngModel)]="selectedExam"
+          class="w-full px-4 py-2 border border-[#d1d9de] dark:border-[#3d4043] rounded-lg bg-white dark:bg-[#282c2d] text-[#181a1b] dark:text-white focus:outline-none focus:border-[#36a8b7]">
+          <option value="End of Term Exam">End of Term Exam</option>
+          <option value="Mid-Term Exam">Mid-Term Exam</option>
+          <option value="Class Work">Class Work</option>
+        </select>
+      </div>
+
+      <!-- Search -->
+      <div>
+        <label class="block text-sm font-medium text-[#181a1b] dark:text-white mb-2">Search Student</label>
+        <input 
+          type="text"
+          placeholder="Name or ADM..."
+          [value]="searchQuery()"
+          (input)="onSearchChange($event.target.value)"
+          class="w-full px-4 py-2 border border-[#d1d9de] dark:border-[#3d4043] rounded-lg bg-white dark:bg-[#282c2d] text-[#181a1b] dark:text-white placeholder-[#a0a6ab] focus:outline-none focus:border-[#36a8b7]">
+      </div>
+    </div>
+
+    <!-- Student Grades List - Formative View -->
+    <div *ngIf="selectedTab() === 'formative'" class="grid grid-cols-1 gap-4">
+      <div *ngFor="let student of filteredStudents()"
+           class="bg-white dark:bg-[#282c2d] rounded-lg p-6 flex items-center justify-between shadow-sm hover:shadow-md transition-shadow border-l-4 border-[#36a8b7]">
+        
+        <!-- Student Info -->
+        <div class="flex items-center gap-4 flex-1">
+          <!-- Avatar -->
+          <img 
+            [src]="student.profilePic" 
+            [alt]="student.name"
+            class="w-16 h-16 rounded-full border-2 border-[#eef6f7] dark:border-[#3d4043]">
+          
+          <!-- Name and Roll Number -->
+          <div class="flex-1">
+            <h3 class="text-lg font-bold text-[#181a1b] dark:text-white">{{ student.name }}</h3>
+            <p class="text-sm text-[#61676b] dark:text-[#a0a6ab]">ADM: {{ student.rollNumber }}</p>
+          </div>
+
+          <!-- Points Display -->
+          <div class="mr-4">
+            <p class="text-center text-2xl font-bold text-[#36a8b7]">{{ student.points }}</p>
+            <p class="text-xs text-[#61676b] dark:text-[#a0a6ab] text-center">Points</p>
+          </div>
+        </div>
+
+        <!-- Status Badge or Assess Button -->
+        <div class="flex items-center gap-4">
+          <div *ngIf="student.status === 'assessed' && student.grade"
+               [style]="getGradeBadgeStyle(student.grade)"
+               class="px-4 py-2 rounded-full text-sm font-medium">
+            {{ student.grade }}
+          </div>
+
+          <button 
+            *ngIf="student.status === 'pending'"
+            (click)="openAssessment(student.id)"
+            class="px-6 py-2 bg-[#36a8b7] text-white rounded-lg font-medium hover:bg-[#2a8a95] transition-colors">
+            Assess
+          </button>
+
+          <!-- Edit Button -->
+          <button 
+            (click)="editGrade(student.id)"
+            class="p-2 text-[#36a8b7] hover:bg-[#eef6f7] dark:hover:bg-[#3d4043] rounded-lg transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="filteredStudents().length === 0"
+           class="bg-white dark:bg-[#282c2d] rounded-lg p-12 text-center">
+        <p class="text-[#61676b] dark:text-[#a0a6ab]">No students found matching your search</p>
+      </div>
+    </div>
+
+    <!-- Student Grades Table - Summative View -->
+    <div *ngIf="selectedTab() === 'summative'" class="bg-white dark:bg-[#282c2d] rounded-lg shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse">
+          <thead>
+            <tr class="border-b-2 border-[#d1d9de] dark:border-[#3d4043] bg-gray-50 dark:bg-[#1e2020]">
+              <th class="px-6 py-4 text-left text-sm font-semibold text-[#181a1b] dark:text-white">Student Name</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-[#181a1b] dark:text-white">ADM Number</th>
+              <th class="px-6 py-4 text-center text-sm font-semibold text-[#181a1b] dark:text-white">Score</th>
+              <th class="px-6 py-4 text-center text-sm font-semibold text-[#181a1b] dark:text-white">Grade</th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-[#181a1b] dark:text-white">Comments</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let student of getPaginatedStudents()" class="border-b border-[#d1d9de] dark:border-[#3d4043] hover:bg-[#f5f9fa] dark:hover:bg-[#3d4043] transition-colors">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <img [src]="student.profilePic" [alt]="student.name" class="w-10 h-10 rounded-full">
+                  <span class="font-medium text-[#181a1b] dark:text-white">{{ student.name }}</span>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-[#61676b] dark:text-[#a0a6ab]">{{ student.rollNumber }}</td>
+              <td class="px-6 py-4 text-center">
+                <span class="text-lg font-bold text-[#36a8b7]">{{ student.score || student.points }}/100</span>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <span *ngIf="student.grade" [style]="getGradeBadgeStyle(student.grade)" class="px-3 py-1 rounded-full text-xs font-medium">
+                  {{ student.grade }}
+                </span>
+                <span *ngIf="!student.grade" class="text-[#a0a6ab]">-</span>
+              </td>
+              <td class="px-6 py-4 text-sm text-[#61676b] dark:text-[#a0a6ab]">
+                {{ student.comments || 'No comments' }}
+              </td>
+            </tr>
+
+            <!-- Empty State -->
+            <tr *ngIf="filteredStudents().length === 0">
+              <td colspan="5" class="px-6 py-12 text-center text-[#61676b] dark:text-[#a0a6ab]">
+                No students found matching your search
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="flex items-center justify-between px-6 py-4 border-t border-[#d1d9de] dark:border-[#3d4043] bg-gray-50 dark:bg-[#1e2020]">
+        <div class="text-sm text-[#61676b] dark:text-[#a0a6ab]">
+          Showing {{ (currentPage() - 1) * itemsPerPage() + 1 }} to {{ min(currentPage() * itemsPerPage(), filteredStudents().length) }} of {{ filteredStudents().length }} students
+        </div>
+        <div class="flex items-center gap-2">
+          <button 
+            (click)="previousPage()"
+            [disabled]="currentPage() === 1"
+            class="px-4 py-2 border border-[#d1d9de] dark:border-[#3d4043] rounded-lg text-sm font-medium text-[#181a1b] dark:text-white hover:bg-gray-100 dark:hover:bg-[#282c2d] disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+            Previous
+          </button>
+          <div class="flex items-center gap-1">
+            <button *ngFor="let page of [].constructor(getTotalPages()); let i = index"
+              (click)="goToPage(i + 1)"
+              [class.bg-[#36a8b7]]="currentPage() === i + 1"
+              [class.text-white]="currentPage() === i + 1"
+              [class.border-[#d1d9de]]="currentPage() !== i + 1"
+              [class.dark:border-[#3d4043]]="currentPage() !== i + 1"
+              [class.text-[#61676b]]="currentPage() !== i + 1"
+              [class.dark:text-[#a0a6ab]]="currentPage() !== i + 1"
+              class="px-3 py-1 border rounded text-sm font-medium hover:bg-gray-100 dark:hover:bg-[#282c2d] transition-colors">
+              {{ i + 1 }}
+            </button>
+          </div>
+          <button 
+            (click)="nextPage()"
+            [disabled]="currentPage() === getTotalPages()"
+            class="px-4 py-2 border border-[#d1d9de] dark:border-[#3d4043] rounded-lg text-sm font-medium text-[#181a1b] dark:text-white hover:bg-gray-100 dark:hover:bg-[#282c2d] disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-layout>
+

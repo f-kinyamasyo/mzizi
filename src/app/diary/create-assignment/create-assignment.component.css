@@ -1,0 +1,138 @@
+/* Modal styling */
+:host ::ng-deep {
+  .dark {
+    color-scheme: dark;
+  }
+}
+
+/* Smooth transitions for accordion sections */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Input focus states */
+input:focus,
+textarea:focus {
+  box-shadow: 0 0 0 3px rgba(54, 168, 183, 0.1);
+}
+
+/* Textarea resize handle styling */
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+textarea::-webkit-resizer {
+  background: #36a8b7;
+}
+
+/* Radio button custom styling */
+input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+  cursor: pointer;
+  background-color: white;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input[type="radio"]:checked {
+  background-color: #36a8b7;
+  border-color: #36a8b7;
+  box-shadow: inset 0 0 0 3px white;
+}
+
+input[type="radio"]:hover {
+  border-color: #36a8b7;
+}
+
+/* Checkbox custom styling */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(0, 0, 0, 0.4);
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: white;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+input[type="checkbox"]:checked {
+  background-color: #36a8b7;
+  border-color: #36a8b7;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3E%3C/svg%3E");
+  background-size: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+input[type="checkbox"]:hover {
+  border-color: #36a8b7;
+}
+
+/* Accordion animation */
+.rotate-180 {
+  transform: rotate(180deg);
+}
+
+/* File upload drag and drop states */
+.border-dashed:hover {
+  border-color: #36a8b7 !important;
+  background-color: rgba(54, 168, 183, 0.05);
+}
+
+/* Dark mode adjustments */
+.dark input[type="radio"],
+.dark input[type="checkbox"] {
+  background-color: #1f2937;
+}
+
+.dark input[type="radio"]:checked,
+.dark input[type="checkbox"]:checked {
+  background-color: #36a8b7;
+  border-color: #36a8b7;
+}
+
+/* Scrollbar styling for modal */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #2d3748;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #4a5568;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #718096;
+}

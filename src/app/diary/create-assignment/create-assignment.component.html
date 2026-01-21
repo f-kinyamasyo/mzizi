@@ -1,0 +1,385 @@
+<app-layout [pageTitle]="'Create New Assignment'" [activeMenu]="activeMenu" [darkTheme]="darkTheme"
+  (menuChange)="onMenuChange($event)" (darkThemeChange)="darkTheme.set($event)">
+
+  <div class="p-6">
+    <!-- Header with Title and Breadcrumbs -->
+    <div class="mb-6 pb-6 border-b border-gray-200 dark:border-gray-700">
+      <div class="flex items-center gap-2 mb-4">
+        <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Create New Assignment</h1>
+      </div>
+      <!-- Breadcrumbs -->
+      <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+        <span>Home</span>
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+        </svg>
+        <a href="#" class="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white">Diary</a>
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+        </svg>
+        <span class="text-[#36a8b7]">New Assignment</span>
+      </div>
+    </div>
+
+    <!-- Form Content -->
+    <div class="max-w-4xl space-y-4">
+      <!-- Details Section -->
+      <div class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+        <button
+          (click)="toggleSection('details')"
+          class="w-full px-6 py-4 bg-white dark:bg-gray-800 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+        >
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white">Details</h2>
+          <svg
+            class="w-6 h-6 text-[#36a8b7] transition-transform"
+            [class.rotate-180]="expandedSection() === 'details'"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </button>
+
+        <div *ngIf="expandedSection() === 'details'" class="px-6 py-6 bg-gray-50 dark:bg-gray-700 space-y-6">
+          <!-- Title Field -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Title</label>
+            <input
+              type="text"
+              [ngModel]="formData().title"
+              (ngModelChange)="onTitleChange($event)"
+              placeholder="e.g., Reading Comprehension Homework"
+              class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white bg-white dark:bg-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#36a8b7] transition-colors"
+            />
+          </div>
+
+          <!-- Total Marks Field -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Total Marks</label>
+            <div class="flex items-center gap-3">
+              <button
+                (click)="decrementMarks()"
+                class="w-11 h-11 flex items-center justify-center rounded-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
+                </svg>
+              </button>
+              <input
+                type="number"
+                [ngModel]="formData().totalMarks"
+                (ngModelChange)="onMarksChange($event)"
+                class="flex-1 px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg text-center text-gray-900 dark:text-white bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#36a8b7] transition-colors"
+              />
+              <button
+                (click)="incrementMarks()"
+                class="w-11 h-11 flex items-center justify-center rounded-full bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Description Field -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Description</label>
+            
+            <!-- Rich Text Toolbar -->
+            <div class="flex items-center gap-1 p-2 bg-gray-200 dark:bg-gray-600 rounded-t-lg mb-0 flex-wrap">
+              <button (click)="applyTextFormat('bold')" class="p-2 hover:bg-gray-300 dark:hover:bg-gray-700 rounded text-gray-700 dark:text-gray-300 transition-colors" title="Bold">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4h8a4 4 0 010 8H6V4zm0 8h8a4 4 0 110-8H6v8z"/></svg>
+              </button>
+              <button (click)="applyTextFormat('italic')" class="p-2 hover:bg-gray-300 dark:hover:bg-gray-700 rounded text-gray-700 dark:text-gray-300 transition-colors" title="Italic">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M10 4v3h2.21l-3.42 8H6v3h8v-3h-2.21l3.42-8H18V4z"/></svg>
+              </button>
+              <button (click)="applyTextFormat('underline')" class="p-2 hover:bg-gray-300 dark:hover:bg-gray-700 rounded text-gray-700 dark:text-gray-300 transition-colors" title="Underline">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 3v7a6 6 0 006 6h2a6 6 0 006-6V3m-2 16h-8"/></svg>
+              </button>
+              <div class="w-px h-6 bg-gray-400 dark:bg-gray-500 mx-1"></div>
+              <button (click)="applyTextFormat('link')" class="p-2 hover:bg-gray-300 dark:hover:bg-gray-700 rounded text-gray-700 dark:text-gray-300 transition-colors" title="Insert Link">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.658 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                </svg>
+              </button>
+              <button (click)="applyTextFormat('undo')" class="p-2 hover:bg-gray-300 dark:hover:bg-gray-700 rounded text-gray-700 dark:text-gray-300 transition-colors" title="Undo">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6-6m0 0l-6 6" />
+                </svg>
+              </button>
+              <button (click)="applyTextFormat('redo')" class="p-2 hover:bg-gray-300 dark:hover:bg-gray-700 rounded text-gray-700 dark:text-gray-300 transition-colors" title="Redo">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 10h-10a8 8 0 00-8 8v2m0 0l-6-6m6 6l-6-6" />
+                </svg>
+              </button>
+            </div>
+
+            <textarea
+              [ngModel]="formData().description"
+              (ngModelChange)="onDescriptionChange($event)"
+              placeholder="Add Instructions for students"
+              class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-b-lg text-gray-900 dark:text-white bg-white dark:bg-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#36a8b7] transition-colors resize-vertical"
+              rows="8"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scheduling Section -->
+      <div class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+        <button
+          (click)="toggleSection('scheduling')"
+          class="w-full px-6 py-4 bg-white dark:bg-gray-800 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+        >
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white">Scheduling</h2>
+          <svg
+            class="w-6 h-6 text-[#36a8b7] transition-transform"
+            [class.rotate-180]="expandedSection() === 'scheduling'"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </button>
+
+        <div *ngIf="expandedSection() === 'scheduling'" class="px-6 py-6 bg-gray-50 dark:bg-gray-700 space-y-6">
+          <div class="grid grid-cols-3 gap-6">
+            <!-- Publish Date -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Publish Date <span class="text-red-500">*</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="date"
+                  [ngModel]="formData().publishDate"
+                  (ngModelChange)="onPublishDateChange($event)"
+                  class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#36a8b7] transition-colors"
+                />
+                <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Due Date -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Due Date <span class="text-red-500">*</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="date"
+                  [ngModel]="formData().dueDate"
+                  (ngModelChange)="onDueDateChange($event)"
+                  class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#36a8b7] transition-colors"
+                />
+                <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Expiry Date -->
+            <div>
+              <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                Expiry Date <span class="text-red-500">*</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="date"
+                  [ngModel]="formData().expiryDate"
+                  (ngModelChange)="onExpiryDateChange($event)"
+                  class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white bg-white dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-[#36a8b7] transition-colors"
+                />
+                <button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Additional Resources Section -->
+      <div class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+        <button
+          (click)="toggleSection('resources')"
+          class="w-full px-6 py-4 bg-white dark:bg-gray-800 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+        >
+          <div>
+            <h2 class="text-lg font-bold text-gray-900 dark:text-white">Additional Resources</h2>
+            <p class="text-sm text-gray-500 dark:text-gray-400">(Optional)</p>
+          </div>
+          <svg
+            class="w-6 h-6 text-[#36a8b7] transition-transform"
+            [class.rotate-180]="expandedSection() === 'resources'"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </button>
+
+        <div *ngIf="expandedSection() === 'resources'" class="px-6 py-6 bg-gray-50 dark:bg-gray-700 space-y-6">
+          <!-- File Upload -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Upload Files</label>
+            <label class="flex flex-col items-center justify-center border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg py-12 cursor-pointer hover:border-[#36a8b7] transition-colors">
+              <svg class="w-12 h-12 text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
+              </svg>
+              <p class="text-center text-gray-700 dark:text-gray-300 font-medium">Click to upload or Drag and Drop files here</p>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">PNG, SVG, DOC or PDF (max 3MB)</p>
+              <input
+                type="file"
+                multiple
+                accept=".png,.svg,.doc,.docx,.pdf"
+                (change)="onFileSelected($event)"
+                class="hidden"
+              />
+            </label>
+
+            <!-- Uploaded Files List -->
+            <div *ngIf="uploadedFiles().length > 0" class="mt-6 space-y-3">
+              <div *ngFor="let file of uploadedFiles()" class="flex items-center justify-between p-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg">
+                <div class="flex items-center gap-3 flex-1">
+                  <div *ngIf="file.status === 'success'" class="text-green-600">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                    </svg>
+                  </div>
+                  <div *ngIf="file.status === 'error'" class="text-red-600">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                    </svg>
+                  </div>
+                  <div *ngIf="file.status === 'in-progress'" class="text-[#36a8b7]">
+                    <svg class="w-5 h-5 animate-spin" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 4V1m0 22v-3m8.485-6.485l2.121 2.121m-18.242 0l2.121-2.121M20 12h3M1 12h3m14.121 6.121l2.121-2.121m-18.242 0l2.121 2.121"/>
+                    </svg>
+                  </div>
+                  <div class="flex-1">
+                    <p class="text-sm font-medium text-gray-900 dark:text-white">{{ file.name }}</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">{{ formatFileSize(file.size) }}</p>
+                  </div>
+                </div>
+                <button
+                  (click)="removeFile(file.id)"
+                  class="p-2 text-gray-400 hover:text-red-600 transition-colors"
+                >
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resource Link -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Add Link</label>
+            <input
+              type="url"
+              [ngModel]="formData().resourceLink"
+              (ngModelChange)="onResourceLinkChange($event)"
+              placeholder="e.g., https:example.com/resource"
+              class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg text-gray-900 dark:text-white bg-white dark:bg-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#36a8b7] transition-colors"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Recipients Section -->
+      <div class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+        <button
+          (click)="toggleSection('recipients')"
+          class="w-full px-6 py-4 bg-white dark:bg-gray-800 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+        >
+          <h2 class="text-lg font-bold text-gray-900 dark:text-white">Recipients</h2>
+          <svg
+            class="w-6 h-6 text-[#36a8b7] transition-transform"
+            [class.rotate-180]="expandedSection() === 'recipients'"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+        </button>
+
+        <div *ngIf="expandedSection() === 'recipients'" class="px-6 py-6 bg-gray-50 dark:bg-gray-700 space-y-4">
+          <!-- All Students Option -->
+          <label class="flex items-center p-4 border border-gray-300 dark:border-gray-600 rounded-lg cursor-pointer hover:bg-white dark:hover:bg-gray-800 transition-colors" [class.bg-[#eef6f7]]="formData().recipientType === 'all'">
+            <input
+              type="radio"
+              name="recipient"
+              [checked]="formData().recipientType === 'all'"
+              (change)="onRecipientTypeChange('all')"
+              class="w-5 h-5 text-[#36a8b7]"
+            />
+            <div class="ml-4">
+              <p class="font-bold text-gray-900 dark:text-white">All Students</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400">Grade 1 West</p>
+            </div>
+          </label>
+
+          <!-- Individual Students Option -->
+          <label class="flex items-center p-4 border border-gray-300 dark:border-gray-600 rounded-lg cursor-pointer hover:bg-white dark:hover:bg-gray-800 transition-colors" [class.bg-[#eef6f7]]="formData().recipientType === 'individual'">
+            <input
+              type="radio"
+              name="recipient"
+              [checked]="formData().recipientType === 'individual'"
+              (change)="onRecipientTypeChange('individual')"
+              class="w-5 h-5 text-[#36a8b7]"
+            />
+            <div class="ml-4">
+              <p class="font-bold text-gray-900 dark:text-white">Select Individual Students</p>
+              <p class="text-sm text-gray-600 dark:text-gray-400">{{ formData().selectedStudents.length }} Selected</p>
+            </div>
+          </label>
+
+          <!-- Individual Students List (shown when selected) -->
+          <div *ngIf="formData().recipientType === 'individual'" class="mt-4 space-y-2 border-t border-gray-300 dark:border-gray-600 pt-4">
+            <div *ngFor="let student of availableStudents()" class="flex items-center">
+              <input
+                type="checkbox"
+                [id]="'student-' + student.id"
+                class="w-4 h-4 text-[#36a8b7] rounded focus:ring-2 focus:ring-[#36a8b7]"
+              />
+              <label [for]="'student-' + student.id" class="ml-3 text-sm text-gray-700 dark:text-gray-300 cursor-pointer">
+                {{ student.name }}
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Buttons -->
+    <div class="flex items-center justify-between mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+      <button
+        (click)="cancelCreate()"
+        class="px-6 py-3 bg-gray-900 dark:bg-gray-700 text-white rounded-lg hover:bg-black dark:hover:bg-gray-600 transition-colors"
+      >
+        Cancel
+      </button>
+      <button
+        (click)="saveAssignment()"
+        class="px-8 py-3 bg-[#36a8b7] text-white rounded-lg hover:bg-[#2a8a97] transition-colors font-medium"
+      >
+        Save Assignment
+      </button>
+    </div>
+  </div>
+</app-layout>
